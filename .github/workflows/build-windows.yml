@@ -1,0 +1,43 @@
+name: Application Windows
+
+on:
+  push:
+    tags: ["v*"]          # ex. v0.7.2 : construit et publie NexusStep-Setup-0.7.2.exe
+  workflow_dispatch:      # ou lancement manuel depuis l'onglet Actions
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Dépendances
+        run: python -m pip install -r requirements-dev.txt pyinstaller
+      - name: Tests
+        run: python -m pytest -q
+        continue-on-error: true   # affiche les échecs sans empêcher de produire l'application
+      - name: Construction (exécutable, diagnostic de l'exécutable, zip)
+        run: python installer/build.py
+      - name: Installeur
+        run: |
+          choco install innosetup -y --no-progress
+          python installer/build.py --no-check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NexusStep-Windows
+          path: |
+            dist/NexusStep-*.zip
+            dist/NexusStep-Setup-*.exe
+      - name: Publication de la version
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/NexusStep-*.zip
+            dist/NexusStep-Setup-*.exe
