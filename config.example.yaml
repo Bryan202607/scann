@@ -1,0 +1,29 @@
+# Copier en config.yaml puis adapter à l'installation.
+# source : index USB (0, 1...) ou URL rtsp:// ou chemin de fichier vidéo (simulation).
+cameras:
+  - {id: cam0, source: "rtsp://192.168.1.101/stream", width: 1920, height: 1080, fps: 30}
+  - {id: cam1, source: "rtsp://192.168.1.102/stream"}
+  - {id: cam2, source: 2, width: 1280, height: 720, fps: 30}
+  - {id: cam3, source: "essais/cam3.mp4"}
+
+# Mire d'échiquier : nombre de COINS INTERNES (pas de cases).
+# cols et rows doivent avoir une parité différente (ex. 8 x 5) : mire asymétrique.
+board:
+  cols: 8
+  rows: 5
+  square_m: 0.15   # côté d'une case, en mètres, mesuré au réglet (>= 0.10 conseillé)
+
+calibration_dir: calibration_data
+max_skew_ms: 40
+
+# Détection 2D des poses : modèle YOLOv8-pose exporté en ONNX (voir README).
+pose_model: models/yolov8n-pose.onnx
+pose_conf: 0.4
+
+# Mode d'exécution : individual (tout sur cette machine) ou group (machine 4 d'un cluster).
+mode: individual
+database: nexusstep.db          # mode individual : fichier de la base sécurisée
+group:                          # mode group : machine 1 et certificats de CETTE machine
+  certs: pki/orchestrator
+  db_host: 192.168.1.11
+  db_port: 7001

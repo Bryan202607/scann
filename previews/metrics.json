@@ -1,0 +1,73 @@
+{
+  "calibration": {
+    "intrinsics_rms_px": 0.142,
+    "fx_error_pct": 0.08,
+    "camera_center_error_mm": {
+      "cam0": 17.4,
+      "cam1": 7.0,
+      "cam2": 8.1,
+      "cam3": 3.9
+    }
+  },
+  "triangulation": {
+    "noise_px": 1.0,
+    "frames": 58,
+    "missing_joints": 0,
+    "mean_error_mm": 5.6,
+    "p95_error_mm": 10.1,
+    "legs_mean_error_mm": 5.8,
+    "mean_views_per_joint": 4.0,
+    "ms_per_frame": 4.53
+  },
+  "identification": {
+    "scale_error_injected_pct": -3.0,
+    "max_static_length_error_before_mm": 25.8,
+    "max_static_length_error_after_mm": 1.6,
+    "genuine_accept_rate_A": 1.0,
+    "genuine_accept_rate_B": 1.0,
+    "impostor_reject_rate_C": 1.0,
+    "wrong_profile_accepts": 0,
+    "ms_triangulation_per_walk": 368.1,
+    "ms_measure": 2.38,
+    "ms_compare": 0.257,
+    "peak_python_mem_mib": 0.2
+  },
+  "security": {
+    "profiles": 202,
+    "ms_login_founder": 720.5,
+    "ms_first_password_change_with_key_rotation": 641.0,
+    "ms_enrol_profile": 3.0,
+    "ms_verify_integrity": 26.7,
+    "ms_verify_deep": 67.8,
+    "ms_load_profiles": 86.8,
+    "intact_problems": 0,
+    "tamper_role_escalation_detected": true,
+    "tamper_blocks_operations": true,
+    "tamper_message": "compte \u00ab dev1 \u00bb modifi\u00e9 ou forg\u00e9"
+  },
+  "network": {
+    "runs": 5,
+    "all_green_group": true,
+    "all_green_individual": true,
+    "group_total_ms": 188.3,
+    "individual_total_ms": 128.9,
+    "ms_by_stage_group": {
+      "capture": 19.0,
+      "skeleton": 160.0,
+      "decision": 1.1,
+      "log": 8.2
+    },
+    "ms_small_rpc_roundtrip": 4.4,
+    "machine_down_is_red": true,
+    "machine_down_error": "NetError: M3 brindille injoignable ou refus\u00e9 (ConnectionRefusedError: [Errno 111] Connection refused)"
+  },
+  "ui": {
+    "screens": 3,
+    "first_green": true,
+    "second_green": false
+  },
+  "ui_admin": {
+    "screens": 5,
+    "thigh_offset_error_mm": 0.3
+  }
+}
