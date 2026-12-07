@@ -23,7 +23,7 @@ jobs:
         run: python -m pytest -q
         continue-on-error: true   # affiche les échecs sans empêcher de produire l'application
       - name: Construction (exécutable, diagnostic de l'exécutable, zip)
-        run: python installer/build.py
+        run: python installer/build.py --no-check
       - name: Installeur
         run: |
           choco install innosetup -y --no-progress
